@@ -1,0 +1,62 @@
+PC-359 Verification Suite (Python / SymPy / NumPy / SciPy)
+Versions: numpy=2.5.5, sympy=1.14.0
+==============================================================================
+PART 1: EXACT SYMBOLIC VERIFICATION (SYMPY)
+==============================================================================
+[PASS] 1.1 Scalar direct-evolution identities (delta != 0): g/h = eta0,
+           y0 = 1 + eta0 - 2g, A_g o B_{1/h} = E_direct, p_direct = 1 - 2gh/(g+h),
+           and exact EB coincidence at T_EB = ln(gm/gp)/(gm-gp).
+[PASS] 1.2 Universal Sandwich weights (delta != 0): ODEs, boundaries,
+           and exact partition of unity w_B(tau) - w_A(tau) + w_W(tau) == 1.
+[PASS] 1.3 Classical additive noise limit (delta -> 0): exact agreement.
+[PASS] 1.4 Theorem 3 (k=1) Minkowski boundary identities for tau >= eta0 and 0 < tau <= eta0.
+[PASS] 1.5 Lindblad generator check: A_noise = -(delta/2)I, D_noise = sigma*I,
+           P_noise = gm*(I - i*Om) + gp*(I + i*Om).
+
+==============================================================================
+PART 2: EXPLICIT GOUGH-JAMES REDHEFFER NETWORKS & YAMAMOTO DFS SHARPNESS
+==============================================================================
+[PASS] 2.1 Explicit Redheffer star-product SLH networks (5 random 2+2 mode loops
+           with squeezed external fields): P_net >= 0 (min=-2.35e-14),
+           PPT inequality and Q_Theta <= Q_Theta(direct) verified.
+[PASS] 2.2 Yamamoto (2014) Eq. (56) CF-DFS network:
+           gamma=0 -> DFS added noise = 8.31e-16 (noiseless DFS);
+           gamma=0.8 -> D[Phi_T]=0.607905 >= D[direct]=0.144361 (DFS destroyed).
+[PASS] 2.3 Sharpness check (noiseless controller SWAP, gamma_C=0 < gamma_P=0.8):
+           D[Phi_swap]=0.000064 << D[direct]=0.144361 (confirms uniform-noise hypothesis is necessary).
+
+==============================================================================
+PART 3: HIGH-PRECISION CONTINUOUS-TIME VERIFICATION (THEOREMS 1, 2, 3)
+==============================================================================
+[PASS] Const Pure loss (k=1,m=2)          | Thm1_cp=+4.09e+00 recon=4.4e-16 | PPT=+1.47e+00 dQT=-1.87e+00 | k1_cp=+1.75e+00
+[PASS] Const Thermal loss (k=2,m=2)       | Thm1_cp=+3.62e+00 recon=4.6e-16 | PPT=+1.14e+00 dQT=-2.50e+00 | multimode
+[PASS] Const Additive noise (k=2,m=2)     | Thm1_cp=+4.00e+00 recon=3.6e-16 | PPT=+1.92e+00 dQT=-2.12e+00 | multimode
+[PASS] TD Pure loss (k=1,m=2)             | Thm1_cp=+3.86e+00 recon=3.8e-16 | PPT=+1.16e+00 dQT=-1.87e+00 | k1_cp=+1.08e+00
+[PASS] TD Pure loss (k=2,m=3)             | Thm1_cp=+7.63e+00 recon=4.5e-16 | PPT=+2.09e+00 dQT=-3.85e+00 | multimode
+[PASS] TD Pure loss (k=3,m=2)             | Thm1_cp=+4.75e+00 recon=3.4e-16 | PPT=+1.56e+00 dQT=-5.62e+00 | multimode
+[PASS] TD Pure amp (k=1,m=2)              | Thm1_cp=+2.04e+00 recon=2.1e-16 | PPT=+2.27e+00 dQT=-2.27e+00 | k1_cp=+2.10e+00
+[PASS] TD Pure amp (k=2,m=2)              | Thm1_cp=+1.64e+00 recon=2.4e-16 | PPT=+1.86e+00 dQT=-4.55e+00 | multimode
+[PASS] TD Thermal loss (k=1,m=2,preEB)    | Thm1_cp=+6.22e+00 recon=4.3e-16 | PPT=+2.51e+00 dQT=-1.25e+00 | k1_cp=+2.26e+00
+[PASS] TD Thermal loss (k=2,m=2,preEB)    | Thm1_cp=+4.18e+00 recon=3.4e-16 | PPT=+1.36e+00 dQT=-2.50e+00 | multimode
+[PASS] TD Thermal loss (k=2,m=2,postEB)   | Thm1_cp=+3.80e-01 recon=5.5e-16 | PPT=+3.50e+00 dQT=+0.00e+00 | EB_ok
+[PASS] TD Additive (k=1,m=2,preEB)        | Thm1_cp=+8.61e+00 recon=3.9e-16 | PPT=+2.59e+00 dQT=-8.37e-01 | k1_cp=+2.33e+00
+[PASS] TD Additive (k=2,m=2,preEB)        | Thm1_cp=+4.97e+00 recon=4.1e-16 | PPT=+1.38e+00 dQT=-2.12e+00 | multimode
+[PASS] TD Additive (k=2,m=2,postEB)       | Thm1_cp=+1.88e+00 recon=3.6e-16 | PPT=+6.29e+00 dQT=+0.00e+00 | EB_ok
+[PASS] TD Thermal amp (k=1,m=2,preEB)     | Thm1_cp=+5.06e+00 recon=3.8e-16 | PPT=+2.94e+00 dQT=-1.17e+00 | k1_cp=+2.79e+00
+[PASS] TD Thermal amp (k=2,m=2,preEB)     | Thm1_cp=+4.66e+00 recon=4.1e-16 | PPT=+1.61e+00 dQT=-2.35e+00 | multimode
+[PASS] TD Thermal amp (k=2,m=2,postEB)    | Thm1_cp=+2.30e+00 recon=6.9e-16 | PPT=+8.58e+00 dQT=+0.00e+00 | EB_ok
+[PASS] Theorem 3 (k=1) explicit coverage of ALL 3 determinant branches under thermal loss:
+       tau > eta0 (amplified): tau=+1.056 (eta0=0.670), CP=+3.18e-01
+       0 < tau < eta0 (attenuated): tau=+0.487 (eta0=0.670), CP=+9.01e-02
+       tau < 0 (phase-conj/EB): tau=-0.747 (<0), EB_margins=(-3.33e-16,+1.51e+00)
+
+==============================================================================
+PART 4: ADVERSARIAL OPTIMIZATION STRESS TEST (SATURATION CHECK)
+==============================================================================
+[PASS] Pure loss (gm=0.8, gp=0.0, T=0.7)        | D_dir=0.07447718 | min_found=0.07447718 | gap=+2.78e-17
+[PASS] Thermal loss (gm=1.2, gp=0.4, T=0.5)     | D_dir=0.15582807 | min_found=0.15582807 | gap=+0.00e+00
+[PASS] Additive noise (gm=0.7, gp=0.7, T=0.6)   | D_dir=0.17640000 | min_found=0.17640000 | gap=+0.00e+00
+
+==============================================================================
+ALL SYMBOLIC AND NUMERICAL CHECKS PASSED (elapsed: 6.94 s)
+==============================================================================
